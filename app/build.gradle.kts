@@ -195,7 +195,7 @@ kotlin {
         )
     }
 
-    val rustDirectory = rootProject.layout.projectDirectory.dir("rust")
+    val rustDirectory = layout.settingsDirectory.dir("rust")
     val rustTargets = mapOf(
         "aarch64-linux-android" to "arm64-v8a",
         "armv7-linux-androideabi" to "armeabi-v7a",
