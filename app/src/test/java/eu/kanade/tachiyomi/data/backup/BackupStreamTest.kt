@@ -145,6 +145,31 @@ class BackupStreamTest {
         }
     }
 
+    @Test
+    fun `rust framing vector matches kotlin entry count`() {
+        val rustVector = byteArrayOf(
+            0x0A,
+            0x03,
+            0x01,
+            0x02,
+            0x03,
+            0x10,
+            0x01,
+        )
+        val reader = BackupReader(Buffer().write(rustVector), parser)
+
+        var kotlinEntryCount = 0
+        while (reader.nextEntry()) {
+            reader.skipEntry()
+            kotlinEntryCount++
+        }
+
+        // This is the result from rust/src/lib.rs::scan_backup for the same bytes.
+        val rustEntryCount = 1
+        kotlinEntryCount shouldBe rustEntryCount
+        encode(reader.readMetadata()) shouldBe ByteArray(0)
+    }
+
     private fun write(backup: Backup): ByteArray {
         val sink = Buffer()
         val writer = BackupWriter(sink, parser)

@@ -86,6 +86,13 @@
 # KotlinX Datetime
 -keep,allowoptimization class kotlinx.datetime.** { public protected *; }
 
+# UniFFI and JNA bridge for libruhon_core
+-keep class uniffi.ruhon_core.** { *; }
+-keep class com.sun.jna.** { *; }
+-keepclassmembers class * {
+    native <methods>;
+}
+
 # Methods called by Shizuku only
 -keepclassmembers class mihon.app.shizuku.ShellInterface {
     public <init>();

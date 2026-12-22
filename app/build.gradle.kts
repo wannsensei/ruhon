@@ -35,7 +35,7 @@ android {
     namespace = "eu.kanade.tachiyomi"
 
     defaultConfig {
-        applicationId = "app.mihon"
+        applicationId = "app.ruhon"
 
         versionCode = 39
         versionName = "0.21.3"
@@ -46,7 +46,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    if (System.getenv("MIHON_GITHUB_RELEASE").toBoolean()) {
+    if (System.getenv("RUHON_GITHUB_RELEASE").toBoolean() || System.getenv("MIHON_GITHUB_RELEASE").toBoolean()) {
         signingConfigs {
             named("debug") {
                 storeFile = file(System.getenv("storeFile"))
@@ -194,6 +194,53 @@ kotlin {
             "-opt-in=kotlinx.serialization.ExperimentalSerializationApi",
         )
     }
+
+    val rustDirectory = rootProject.layout.projectDirectory.dir("rust")
+    val rustTargets = mapOf(
+        "aarch64-linux-android" to "arm64-v8a",
+        "armv7-linux-androideabi" to "armeabi-v7a",
+        "i686-linux-android" to "x86",
+        "x86_64-linux-android" to "x86_64",
+    )
+
+    val buildRustLibraries = tasks.register<Exec>("buildRustLibraries") {
+        workingDir(rustDirectory)
+        onlyIf {
+            System.getenv("CARGO_NDK") != null ||
+                ProcessBuilder("sh", "-c", "command -v cargo-ndk >/dev/null").start().waitFor() == 0
+        }
+        commandLine(
+            "cargo",
+            "ndk",
+            "-t",
+            "arm64-v8a",
+            "-t",
+            "armeabi-v7a",
+            "-t",
+            "x86",
+            "-t",
+            "x86_64",
+            "build",
+            "--release",
+        )
+    }
+
+    val copyRustLibraries = tasks.register<Copy>("copyRustLibraries") {
+        dependsOn(buildRustLibraries)
+        onlyIf {
+            rustTargets.keys.all { target ->
+                rustDirectory.dir("target/$target/release/libruhon_core.so").asFile.exists()
+            }
+        }
+        rustTargets.forEach { (target, abi) ->
+            from(rustDirectory.dir("target/$target/release/libruhon_core.so"))
+            into(layout.projectDirectory.dir("src/main/jniLibs/$abi"))
+        }
+    }
+
+    tasks.named("preBuild").configure {
+        dependsOn(copyRustLibraries)
+    }
 }
 
 baselineProfile {
@@ -203,6 +250,7 @@ baselineProfile {
 
 dependencies {
     baselineProfile(projects.baselineProfile)
+    implementation(libs.jna)
 
     implementation(projects.i18n)
     implementation(projects.icons.customMaterialSymbols)
@@ -361,7 +409,7 @@ apollo {
             // Kitsu doesn't like requests without a UA
             headers.put(
                 "User-Agent",
-                "Mihon v${android.defaultConfig.versionName} (${android.defaultConfig.applicationId})",
+                "Ruhon v${android.defaultConfig.versionName} (${android.defaultConfig.applicationId})",
             )
             endpointUrl.set("https://kitsu.app/api/graphql")
             schemaFile.set(file("$srcDir/kitsu.graphqls"))
