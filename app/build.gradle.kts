@@ -22,6 +22,12 @@ plugins {
     alias(libs.plugins.apollo)
 }
 
+spotless {
+    kotlin {
+        targetExclude("src/main/java/uniffi/**")
+    }
+}
+
 if (Config.includeTelemetry) {
     pluginManager.apply {
         apply(libs.plugins.google.services.get().pluginId)
