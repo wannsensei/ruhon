@@ -12,12 +12,12 @@
 
 ## In progress
 
-- Add a runtime call from backup metadata parsing to Rust while retaining Kotlin decoding compatibility.
+- Generate Android-specific `libruhon_core.so` and add the runtime backup call after Gradle plugin resolution is available.
 
 ## Verification
 
 - Rust formatting, clippy and unit tests pass locally.
-- Gradle verification is blocked locally: plugin `com.mikepenz.aboutlibraries.plugin.android:15.3.0` could not be resolved and the Gradle daemon was killed on an earlier retry. CI setup steps are configured to install Rust and the Android NDK.
+- Gradle verification is blocked locally: plugin `com.mikepenz.aboutlibraries.plugin.android:15.3.0` could not be resolved in repeated builds. CI setup steps are configured to install Rust and the Android NDK.
 - APK assembly and arm64 APK inspection are not available until Gradle plugin resolution succeeds.
 - Device/emulator behavior has not been checked; an Android device or emulator is required.
 
