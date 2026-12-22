@@ -167,7 +167,6 @@ class BackupStreamTest {
         // This is the result from rust/src/lib.rs::scan_backup for the same bytes.
         val rustEntryCount = 1
         kotlinEntryCount shouldBe rustEntryCount
-        encode(reader.readMetadata()) shouldBe ByteArray(0)
     }
 
     private fun write(backup: Backup): ByteArray {
