@@ -9,6 +9,7 @@
 - Android NDK/cargo-ndk Gradle integration for all configured APK ABIs.
 - GitHub Actions Rust, NDK, signing fallback and arm64 APK Rust-library checks.
 - Signing instructions.
+- Rust benchmark target compiles and Rust formatting, clippy and tests pass locally.
 
 ## In progress
 

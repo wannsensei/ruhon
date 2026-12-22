@@ -52,7 +52,6 @@ jobs:
           rustup default stable
           rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
           cargo install cargo-ndk --locked
-          cargo install uniffi-bindgen-cli --locked
 
       - name: Set up Android NDK
         shell: bash
@@ -67,6 +66,7 @@ jobs:
           cargo fmt --check
           cargo clippy -- -D warnings
           cargo test
+          cargo bench --bench backup
 
       - name: Prepare release signing
         env:
