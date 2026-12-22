@@ -10,16 +10,18 @@
 - GitHub Actions Rust, NDK, signing fallback and arm64 APK Rust-library checks.
 - Signing instructions.
 - Rust benchmark target compiles and Rust formatting, clippy and tests pass locally.
+- GitHub Actions build run `51101621285` passed Spotless, unit tests, SQLDelight migration verification and release assembly.
+- arm64-v8a release APK artifact `ruhon-arm64` produced and inspected; it contains `lib/arm64-v8a/libruhon_core.so`.
 
 ## In progress
 
-- Generate Android-specific `libruhon_core.so` and add the runtime backup call after Gradle plugin resolution is available.
+- Add a runtime call from backup restore parsing to Rust and add a Kotlin/Rust benchmark comparison on Android devices.
 
 ## Verification
 
 - Rust formatting, clippy and unit tests pass locally.
-- Gradle verification is blocked locally: plugin `com.mikepenz.aboutlibraries.plugin.android:15.3.0` could not be resolved in repeated builds. CI setup steps are configured to install Rust and the Android NDK.
-- APK assembly and arm64 APK inspection are not available until Gradle plugin resolution succeeds.
+- Local Gradle verification was limited by repository DNS; the GitHub Actions runner completed the required Gradle and APK checks.
+- No Android device or emulator was available; UI and real-device native-library behavior remain to be checked manually.
 - Device/emulator behavior has not been checked; an Android device or emulator is required.
 
 ## Failures

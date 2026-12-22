@@ -41,6 +41,8 @@
 - Native `libruhon_core.so` is copied into APK ABI directories by Gradle and verified by CI.
 - Native ABIs: arm64-v8a, armeabi-v7a, x86 and x86_64.
 - APK size must be measured from the release artifact after successful CI build; it cannot be measured locally until Android plugin resolution succeeds.
+- Remote arm64-v8a release APK measured 37,214,821 bytes.
+- The APK contains `lib/arm64-v8a/libruhon_core.so` (371,872 bytes).
 
 ## Tracker credentials still present
 
