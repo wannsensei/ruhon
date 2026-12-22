@@ -233,11 +233,6 @@ kotlin {
 
     val copyRustLibraries = tasks.register<Copy>("copyRustLibraries") {
         dependsOn(buildRustLibraries)
-        onlyIf {
-            rustTargets.keys.all { target ->
-                rustDirectory.dir("target/$target/release/libruhon_core.so").asFile.exists()
-            }
-        }
         rustTargets.forEach { (target, abi) ->
             from(rustDirectory.dir("target/$target/release/libruhon_core.so"))
             into(layout.projectDirectory.dir("src/main/jniLibs/$abi"))
