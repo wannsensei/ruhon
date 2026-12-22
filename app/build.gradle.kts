@@ -202,12 +202,6 @@ kotlin {
     }
 
     val rustDirectory = layout.settingsDirectory.dir("rust")
-    val rustTargets = mapOf(
-        "aarch64-linux-android" to "arm64-v8a",
-        "armv7-linux-androideabi" to "armeabi-v7a",
-        "i686-linux-android" to "x86",
-        "x86_64-linux-android" to "x86_64",
-    )
 
     val buildRustLibraries = tasks.register<Exec>("buildRustLibraries") {
         workingDir(rustDirectory)
@@ -218,6 +212,8 @@ kotlin {
         commandLine(
             "cargo",
             "ndk",
+            "-o",
+            layout.projectDirectory.dir("src/main/jniLibs").asFile.absolutePath,
             "-t",
             "arm64-v8a",
             "-t",
@@ -231,16 +227,8 @@ kotlin {
         )
     }
 
-    val copyRustLibraries = tasks.register<Copy>("copyRustLibraries") {
-        dependsOn(buildRustLibraries)
-        rustTargets.forEach { (target, abi) ->
-            from(rustDirectory.dir("target/$target/release/libruhon_core.so"))
-            into(layout.projectDirectory.dir("src/main/jniLibs/$abi"))
-        }
-    }
-
     tasks.named("preBuild").configure {
-        dependsOn(copyRustLibraries)
+        dependsOn(buildRustLibraries)
     }
 }
 
